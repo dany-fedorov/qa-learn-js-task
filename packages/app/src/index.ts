@@ -2,6 +2,14 @@ import express from "express";
 import path from "path";
 import healthJsRoute from "./routes/health-js";
 import healthTsRoute from "./routes/health-ts";
+import manualStringJsSplit from "./routes/api/string/manual/split";
+import builtinStringJsSplit from "./routes/api/string/builtin/split";
+import manualStringJsRepeat from "./routes/api/string/manual/repeat";
+import builtinStringJsRepeat from "./routes/api/string/builtin/repeat";
+
+
+import manualStringJsTrim from "./routes/api/string/manual/trim";
+import builtinStringJsTrim from "./routes/api/string/builtin/trim";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -20,7 +28,12 @@ app.use(express.static(path.join(__dirname, "../public")));
 
 app.use("/api/health-js", healthJsRoute);
 app.use("/api/health-ts", healthTsRoute);
-
+app.use("/api/string/manual", manualStringJsSplit);
+app.use("/api/string/builtin", builtinStringJsSplit);
+app.use("/api/string/manual", manualStringJsRepeat);
+app.use("/api/string/builtin", builtinStringJsRepeat);
+app.use("/api/string/manual", manualStringJsTrim);
+app.use("/api/string/builtin", builtinStringJsTrim);
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
